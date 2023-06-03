@@ -1,0 +1,29 @@
+## GET ALL BOOKS
+GET http://localhost:3001/todos HTTP/1.1
+Content-Type: application/json
+
+###
+
+## CREATE BOOK
+POST  http://localhost:3001/todos HTTP/1.1
+Content-Type: application/json
+
+{
+    "id":1,
+    "title":"aaa",
+    "completed":false
+}
+
+###
+
+PUT http://localhost:3001/todos/1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "title":"bbb"
+}
+
+###
+
+DELETE http://localhost:3001/todos/1 HTTP/1.1
+Content-Type: application/json 
