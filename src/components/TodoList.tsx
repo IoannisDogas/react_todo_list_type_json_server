@@ -1,15 +1,74 @@
 import axios from 'axios';
-import React, { useState, useEffect } from 'react';
+import { title } from 'process';
+import React, { useState, useEffect, ChangeEvent } from 'react';
 
+
+interface TodosType{
+    id:number;
+    title:string;
+    completed:false;
+}
 
 
 const TodoList = () => {
 
+const [inputValue,setInputValue]=useState<string>('');
+const [editingId,seteditingId]=useState<number|null>(null);
+const[todos,setTodos]=useState<TodosType[]>([]);
+
+    const handleInputChange=(event:ChangeEvent<HTMLInputElement>)=>{
+
+    };
+
+
+ const handleUpdate=(id:number)=>{
+
+ };
+
+ const handleAddTodo=()=>{
+
+ };
+
+
+ const handleDelete=(id:number)=>{
+
+ };
+
+
+ const handleEditClick=(id:number,title:string)=>{
+
+ };
+
+ const handleEdit=()=>{
+
+ };
+
+
+ const handleCompleted=(id:number)=>{
+
+ };
+
+ const output=todos.map((todo)=>{
+    return(
+            <ul>
+                <li key={todo.id}>
+                    {todo.title}
+                    <button onClick={()=>handleDelete(todo.id)}>Delete</button>
+        <button onClick={()=>handleEditClick(todo.id,todo.title)}>Edit</button>
+        <button onClick={()=>handleCompleted(todo.id)}>{todo.completed?'Completed':'Undo'}</button>
+                </li>
+            </ul>
+    ); 
+ })
 
   return (
     <div>
-      <h2>Todo List</h2>
-     
+        <h2>Todo list</h2>
+      <input value={inputValue} onChange={handleInputChange}/>
+     <button onClick={editingId!==null? ()=>handleUpdate(editingId):handleAddTodo}>{editingId!==null?'Update':'Add'}</button>
+     <div>
+        {output}
+     </div>
     </div>
   );
 };
@@ -31,7 +90,7 @@ export default TodoList;
 // const TodoList = () => {
 //   const [inputValue, setInputValue] = useState<string>('');
 //   const [todos, setTodos] = useState<TodoType[]>([]);
-//   const [editingIndex, setEditingIndex] = useState<number | null>(null); 
+//   const [editingId, seteditingId] = useState<number | null>(null); 
 
 //   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 //     setInputValue(event.target.value);
@@ -101,13 +160,13 @@ export default TodoList;
 //     if (inputValue.trim() !== '') {
 //       handleEdit(id, inputValue);
 //       setInputValue('');
-//       setEditingIndex(null);
+//       seteditingId(null);
 //     }
 //   };
 
 //   const handleEditClick = (id: number, text: string) => {
 //     setInputValue(text);
-//     setEditingIndex(id);
+//     seteditingId(id);
 //   };
 
 //   const handleComplete = (id: number) => {
@@ -135,8 +194,8 @@ export default TodoList;
 //     <div>
 //       <h2>Todo List</h2>
 //       <input value={inputValue} onChange={handleInputChange} />
-//       <button onClick={editingIndex !== null ? () => handleUpdate(editingIndex) : handleAddTodo}>
-//         {editingIndex !== null ? 'Update' : 'Add'}
+//       <button onClick={editingId !== null ? () => handleUpdate(editingId) : handleAddTodo}>
+//         {editingId !== null ? 'Update' : 'Add'}
 //       </button>
 //       <ul>{output}</ul>
 //     </div>
