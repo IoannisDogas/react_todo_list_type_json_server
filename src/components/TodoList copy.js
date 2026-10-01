@@ -2,10 +2,14 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 
 const TodoList = () => {
+  const TEXT_ASC = "asc";
+  const TEXT_DESC = "desc";
+  const BY_ENTRY = "by_entry";
+
   const [inputValue, setInputvalue] = useState("");
   const [todos, setTodos] = useState([]);
   const [editingId, setEditingId] = useState(null);
-  const [sortTextAscending, setSortTextAscending] = useState(false);
+  const [sortText, setSortText] = useState(BY_ENTRY);
   const [sortCompletedFirst, setSortCompletedFirst] = useState(false);
 
   const handleInputChange = (event) => {
@@ -91,17 +95,24 @@ const TodoList = () => {
   };
 
   const handleSortByText = () => {
-    setSortTextAscending(!sortTextAscending);
+    if (sortText === BY_ENTRY) {
+      setSortText(TEXT_ASC);
+    } else if (sortText === TEXT_ASC) {
+      setSortText(TEXT_DESC);
+    } else if (sortText === TEXT_DESC) {
+      setSortText(BY_ENTRY);
+    }
   };
   const sortTodosByText = [...todos].sort((a, b) => {
     const todoA = a.text.toLowerCase();
     const todoB = b.text.toLowerCase();
 
-    if (sortTextAscending) {
+    if (sortText === TEXT_ASC) {
       return todoA.localeCompare(todoB);
-    } else {
+    } else if (sortText === TEXT_DESC) {
       return todoB.localeCompare(todoA);
     }
+    return 0;
   });
 
   const handleSortCompletedFirst = () => {
@@ -119,6 +130,9 @@ const TodoList = () => {
     //   return a.completed === b.completed ? 0 : a.completed ? -1 : 1;
     // }
   });
+
+  const sortButtonText =
+    sortText === BY_ENTRY ? "By entry" : sortText === TEXT_ASC ? "Asc" : "Desc";
   return (
     <>
       <div>
@@ -131,9 +145,7 @@ const TodoList = () => {
             }>
             {editingId === null ? "Add" : "Update"}
           </button>
-          <button onClick={handleSortByText}>
-            {sortTextAscending ? "Text asc" : "Text desc"}
-          </button>
+          <button onClick={handleSortByText}>{sortButtonText}</button>
           <button onClick={handleSortCompletedFirst}>
             {sortCompletedFirst
               ? "Sort by completion ON"
