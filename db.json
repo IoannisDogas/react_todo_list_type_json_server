@@ -1,7 +1,7 @@
 {
   "todos": [
     {
-      "text": "wash car",
+      "text": "wash car sunday",
       "completed": false,
       "id": 1
     },
@@ -9,6 +9,11 @@
       "text": "service bike",
       "completed": false,
       "id": 2
+    },
+    {
+      "text": "Do JS",
+      "completed": false,
+      "id": 3
     }
   ]
 }

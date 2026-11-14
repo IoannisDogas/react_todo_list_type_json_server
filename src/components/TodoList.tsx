@@ -1,5 +1,5 @@
-import axios from 'axios';
-import React, { useState, useEffect } from 'react';
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 
 interface TodoType {
   id: number;
@@ -7,21 +7,30 @@ interface TodoType {
   completed: boolean;
 }
 
-const TodoList = () => {
-  const [inputValue, setInputValue] = useState<string>('');
-  const [todos, setTodos] = useState<TodoType[]>([]);
-  const [editingId, setEditingId] = useState<number | null>(null); 
+enum SortMode{
+  TEXT_ASC = "asc",
+  TEXT_DESC = "desc",
+  BY_ENTRY = "by_entry"
+}
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(event.target.value);
+const TodoList = () => {
+
+  const [inputValue, setInputvalue] = useState<string>("");
+  const [todos, setTodos] = useState<TodoType[]>([]);
+  const [editingId, setEditingId] = useState<number|null>(null);
+  const [sortText, setSortText] = useState<SortMode>(SortMode.BY_ENTRY);
+  const [sortCompletedFirst, setSortCompletedFirst] = useState<boolean>(false);
+
+  const handleInputChange = (event:React.ChangeEvent<HTMLInputElement>) => {
+    setInputvalue(event.target.value);
   };
 
   const fetchTodos = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/todos');
+      const response = await axios.get(`http://localhost:3001/todos`);
       setTodos(response.data);
     } catch (error) {
-      console.log('error: ', error);
+      console.log(`Catched error:${error}`);
     }
   };
 
@@ -30,62 +39,65 @@ const TodoList = () => {
   }, []);
 
   const handleAddTodo = async () => {
-    if (inputValue.trim() !== '') {
+    if (inputValue.trim() !== "") {
       try {
         const response = await axios.post(`http://localhost:3001/todos`, {
           text: inputValue,
           completed: false,
         });
         setTodos([...todos, response.data]);
+        setInputvalue("");
       } catch (error) {
-        console.log('error', error);
+        console.error(`handleAddTodo Error catched: ${error}`);
       }
-      setInputValue('');
     }
   };
 
-  const handleDelete = async (id: number) => {
-    try {
-      await axios.delete(`http://localhost:3001/todos/${id}`);
-
-      const updatedTodos = todos.filter((todo) => {
-        return todo.id !== id;
-      });
-      setTodos(updatedTodos);
-    } catch (error) {
-      console.log('error', error);
-    }
+  const handleEdit = (id:number, text:string) => {
+    setInputvalue(text);
+    setEditingId(id);
   };
 
-const handleEdit=async(id:number)=>{
-    if(inputValue.trim()!==''){
-        const response=await axios.put(`http://localhost:3001/todos/${id}`,{
-            text:inputValue,
-            completed:todos.find((todo)=>todo.id===id)?.completed
+  const handleUpdate = async (id:number) => {
+    if (inputValue.trim() !== "") {
+      try {
+        const response = await axios.put(`http://localhost:3001/todos/${id}`, {
+          text: inputValue,
+          completed: todos.find((todo) => todo.id === id)?.completed,
         });
-const updatedTodos=todos.map((todo)=>{
-if(todo.id===id){
-    return{...todo,...response.data};
-}
-return todo;
-});
-setTodos(updatedTodos);
+
+        const updatedTodos = todos.map((todo) => {
+          if (todo.id === id) {
+            return { ...todo, ...response.data };
+          }
+          return todo;
+        });
+        setTodos(updatedTodos);
+        setEditingId(null);
+        setInputvalue("");
+      } catch (error) {
+        console.error(`handleUpdate error: ${error}`);
+      }
     }
-};
+  };
 
+  const handleDelete = async (id:number) => {
+    await axios.delete(`http://localhost:3001/todos/${id}`);
+    const updatedTodos = todos.filter((todo) => {
+      return todo.id !== id;
+    });
+    setTodos(updatedTodos);
+  };
 
-const handleUpdate=(id:number)=>{
-handleEdit(id);
-setEditingId(null);
-setInputValue('');
-};
+  const handleComplete = async (id:number) => {
+    const todo = todos.find((todo) => todo.id === id);
 
-const handleEditClick=(id:number, text:string)=>{
-setEditingId(id);
-setInputValue(text);
-};
-
-  const handleComplete = (id: number) => {
+    if(!todo){
+      return;
+    }
+    await axios.patch(`http://localhost:3001/todos/${id}`, {
+      completed: !todo.completed,
+    });
     const updatedTodos = todos.map((todo) => {
       if (todo.id === id) {
         return { ...todo, completed: !todo.completed };
@@ -95,26 +107,82 @@ setInputValue(text);
     setTodos(updatedTodos);
   };
 
-  const output = todos.map((todo) => {
-    return (
-      <li key={todo.id} style={{ textDecoration: todo.completed ? 'line-through' : 'none' }}>
-        {todo.text}
-        <button onClick={() => handleDelete(todo.id)}>Delete</button>
-        <button onClick={() => handleEditClick(todo.id, todo.text)}>Edit</button>
-        <button onClick={() => handleComplete(todo.id)}>{todo.completed ? 'Undo' : 'Completed'}</button>
-      </li>
-    );
+  const handleSortByText = () => {
+    if (sortText === SortMode.BY_ENTRY) {
+      setSortText(SortMode.TEXT_ASC);
+    } else if (sortText === SortMode.TEXT_ASC) {
+      setSortText(SortMode.TEXT_DESC);
+    } else if (sortText === SortMode.TEXT_DESC) {
+      setSortText(SortMode.BY_ENTRY);
+    }
+  };
+  const sortTodosByText = [...todos].sort((a, b) => {
+    const todoA = a.text.toLowerCase();
+    const todoB = b.text.toLowerCase();
+
+    if (sortText === SortMode.TEXT_ASC) {
+      return todoA.localeCompare(todoB);
+    } else if (sortText === SortMode.TEXT_DESC) {
+      return todoB.localeCompare(todoA);
+    }
+    return 0;
   });
 
+  const handleSortCompletedFirst = () => {
+    setSortCompletedFirst(!sortCompletedFirst);
+  };
+  const completedFirst = [...sortTodosByText].sort((a, b) => {
+    if (sortCompletedFirst) {
+      return Number(b.completed) - Number(a.completed);
+    } else {
+      return Number(a.completed) - Number(b.completed);
+    }
+  });
+
+  const sortButtonText =
+    sortText === SortMode.BY_ENTRY ? "By entry" : sortText === SortMode.TEXT_ASC ? "Asc" : "Desc";
   return (
-    <div>
-      <h2>Todo List</h2>
-      <input value={inputValue} onChange={handleInputChange} />
-      <button onClick={editingId !== null ? () => handleUpdate(editingId) : handleAddTodo}>
-        {editingId !== null ? 'Update' : 'Add'}
-      </button>
-      <ul>{output}</ul>
-    </div>
+    <>
+      <div>
+        <h2>Todo List</h2>
+        <div>
+          <input type="text" onChange={handleInputChange} value={inputValue} />
+          <button
+            onClick={
+              editingId === null ? handleAddTodo : () => handleUpdate(editingId)
+            }>
+            {editingId === null ? "Add" : "Update"}
+          </button>
+          <button onClick={handleSortByText}>{sortButtonText}</button>
+          <button onClick={handleSortCompletedFirst}>
+            {sortCompletedFirst
+              ? "Sort by completion ON"
+              : "Sort by completion OFF"}
+          </button>
+        </div>
+      </div>
+      <ul>
+        {todos.length > 0 &&
+          completedFirst.map((todo) => {
+            return (
+              <li
+                style={{
+                  textDecoration: todo.completed ? "line-through" : "none",
+                }}
+                key={todo.id}>
+                {todo.text}{" "}
+                <button onClick={() => handleEdit(todo.id, todo.text)}>
+                  Edit
+                </button>
+                <button onClick={() => handleDelete(todo.id)}>Delete</button>
+                <button onClick={() => handleComplete(todo.id)}>
+                  {todo.completed ? "Restart" : "Completed"}
+                </button>
+              </li>
+            );
+          })}
+      </ul>
+    </>
   );
 };
 
