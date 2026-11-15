@@ -1,6 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { TodoType, SortMode} from "./typeDefintions/Types";
+import { TodoType, SortMode} from '../typeDefintions/Types'
 
 const TodoList = () => {
 
