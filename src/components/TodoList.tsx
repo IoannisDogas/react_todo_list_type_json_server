@@ -1,17 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-
-interface TodoType {
-  id: number;
-  text: string;
-  completed: boolean;
-}
-
-enum SortMode{
-  TEXT_ASC = "asc",
-  TEXT_DESC = "desc",
-  BY_ENTRY = "by_entry"
-}
+import { TodoType, SortMode} from "./typeDefintions/Types";
 
 const TodoList = () => {
 
@@ -21,13 +10,15 @@ const TodoList = () => {
   const [sortText, setSortText] = useState<SortMode>(SortMode.BY_ENTRY);
   const [sortCompletedFirst, setSortCompletedFirst] = useState<boolean>(false);
 
+
+
   const handleInputChange = (event:React.ChangeEvent<HTMLInputElement>) => {
     setInputvalue(event.target.value);
   };
 
   const fetchTodos = async () => {
     try {
-      const response = await axios.get(`http://localhost:3001/todos`);
+      const response = await axios.get<TodoType[]>(`http://localhost:3001/todos`);
       setTodos(response.data);
     } catch (error) {
       console.log(`Catched error:${error}`);
@@ -35,13 +26,17 @@ const TodoList = () => {
   };
 
   useEffect(() => {
+ 
     fetchTodos();
   }, []);
+
+const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
+
 
   const handleAddTodo = async () => {
     if (inputValue.trim() !== "") {
       try {
-        const response = await axios.post(`http://localhost:3001/todos`, {
+        const response = await axios.post<TodoType>(`http://localhost:3001/todos`, {
           text: inputValue,
           completed: false,
         });
@@ -61,7 +56,7 @@ const TodoList = () => {
   const handleUpdate = async (id:number) => {
     if (inputValue.trim() !== "") {
       try {
-        const response = await axios.put(`http://localhost:3001/todos/${id}`, {
+        const response = await axios.put<TodoType>(`http://localhost:3001/todos/${id}`, {
           text: inputValue,
           completed: todos.find((todo) => todo.id === id)?.completed,
         });
@@ -87,7 +82,10 @@ const TodoList = () => {
       return todo.id !== id;
     });
     setTodos(updatedTodos);
+
   };
+
+
 
   const handleComplete = async (id:number) => {
     const todo = todos.find((todo) => todo.id === id);
@@ -98,12 +96,15 @@ const TodoList = () => {
     await axios.patch(`http://localhost:3001/todos/${id}`, {
       completed: !todo.completed,
     });
+
     const updatedTodos = todos.map((todo) => {
       if (todo.id === id) {
         return { ...todo, completed: !todo.completed };
       }
       return todo;
     });
+
+   
     setTodos(updatedTodos);
   };
 
@@ -154,7 +155,7 @@ const TodoList = () => {
             {editingId === null ? "Add" : "Update"}
           </button>
           <button onClick={handleSortByText}>{sortButtonText}</button>
-          <button onClick={handleSortCompletedFirst}>
+          <button onClick={handleSortCompletedFirst} disabled={!disableSortByCompletionButton}>
             {sortCompletedFirst
               ? "Sort by completion ON"
               : "Sort by completion OFF"}
