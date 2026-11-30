@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { TodoType, SortMode} from '../typeDefintions/Todos'
+import { TodoType, SortMode} from '../typeDefintions/Todos';
+import './TodoList.css';
 
 const TodoList = () => {
 
@@ -146,39 +147,40 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
     <>
       <div>
         <h2>Todo List</h2>
-        <div>
-          <input type="text" onChange={handleInputChange} value={inputValue} />
-          <button
+        <div className="add-todo-container">
+          <input className="todo-input" type="text" onChange={handleInputChange} value={inputValue} />
+          <button className="add-update-todo"
             onClick={
               editingId === null ? handleAddTodo : () => handleUpdate(editingId)
             }>
             {editingId === null ? "Add" : "Update"}
           </button>
-          <button onClick={handleSortByText}>{sortButtonText}</button>
-          <button onClick={handleSortCompletedFirst} disabled={!disableSortByCompletionButton}>
+          <button className="sort-by-text-button" onClick={handleSortByText}>{sortButtonText}</button>
+          <button className="sort-completed-first-button" onClick={handleSortCompletedFirst} disabled={!disableSortByCompletionButton}>
             {sortCompletedFirst
               ? "Sort by completion ON"
               : "Sort by completion OFF"}
           </button>
         </div>
       </div>
-      <ul>
+      <ul className="todo-list">
         {todos.length > 0 &&
           completedFirst.map((todo) => {
             return (
-              <li
-                style={{
-                  textDecoration: todo.completed ? "line-through" : "none",
-                }}
+              <li className="todo"                
                 key={todo.id}>
-                {todo.text}{" "}
-                <button onClick={() => handleEdit(todo.id, todo.text)}>
+                <p className="todo-text" style={{
+                  textDecoration: todo.completed ? "line-through" : "none",
+                }}>{todo.text}{" "}</p>
+                <div className="todo-buttons-container">
+                <button className="edit-todo" onClick={() => handleEdit(todo.id, todo.text)}>
                   Edit
                 </button>
-                <button onClick={() => handleDelete(todo.id)}>Delete</button>
-                <button onClick={() => handleComplete(todo.id)}>
+                <button className="delete-todo" onClick={() => handleDelete(todo.id)}>Delete</button>
+                <button className="completed-todo" onClick={() => handleComplete(todo.id)}>
                   {todo.completed ? "Restart" : "Completed"}
                 </button>
+                </div>
               </li>
             );
           })}

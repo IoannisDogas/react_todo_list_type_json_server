@@ -14,6 +14,11 @@
       "text": "do JS",
       "completed": false,
       "id": 3
+    },
+    {
+      "text": "Wash car",
+      "completed": false,
+      "id": 4
     }
   ]
 }
