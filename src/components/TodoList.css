@@ -98,7 +98,7 @@ font-size: 1rem;
 
 .todo-list {
 	padding: 0;
-	margin: 30px;
+	margin: 50px 30px;
 }
 
 }
@@ -122,27 +122,34 @@ font-size: 1rem;
 }
 
 .add-update-todo, .sort-by-text-button {
-	flex: 0 1 20%;
+	flex: 0 1 25%;
 }
 
 .sort-completed-first-button {
-	flex: 0 1 35%;
+	flex: 0 1 40%;
 }
 
 .sort-by-text-button {
 	margin: 0 20px;
 }
 
+
+
 .todo-buttons-container {
 	justify-content: flex-end;
 }
 
 .edit-todo, .delete-todo, .completed-todo {
-	flex: 0 1 20%;
+	flex: 0 1 15%;
 }
 
 .delete-todo {
 	margin: 0 20px;
+}
+
+.todo-list {
+	margin: 50px auto;
+	width: 80%;
 }
 
 }
@@ -150,7 +157,7 @@ font-size: 1rem;
 @media screen and (min-width: 1024px) {
 
 .add-todo-container {
-	width: 80%;
+	width: 75%;
 	margin: 0 auto;
 	flex-wrap: nowrap;
 }
@@ -162,17 +169,13 @@ font-size: 1rem;
 }
 
 .add-update-todo, .sort-by-text-button {
-	order: 0;
-	flex: 0 1 10%;
-	align-self: auto;
+	flex: 0 1 20%;
 }
 
 .sort-completed-first-button {
-	order: 0;
-	flex: 0 1 20%;
-	align-self: auto;
-}
+	flex: 0 1 30%;
 
+}
  .sort-by-text-button {
 	margin: 0 20px;
     }
@@ -196,13 +199,21 @@ font-size: 1rem;
 
 @media screen and (min-width: 1140px) {
 
-
+.todo-list {
+	width: 75%;
+}
 
 }
 
 @media screen and (min-width: 1400px) {
 
+.add-todo-container {
+	width: 50%;
+}
 
+.todo-list {
+	width: 50%;
+}
 
 }
 

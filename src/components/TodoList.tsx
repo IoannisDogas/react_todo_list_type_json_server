@@ -142,7 +142,7 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
   });
 
   const sortButtonText =
-    sortText === SortMode.BY_ENTRY ? "By entry" : sortText === SortMode.TEXT_ASC ? "Asc" : "Desc";
+    sortText === SortMode.BY_ENTRY ? "Sort by entry" : sortText === SortMode.TEXT_ASC ? "Asc" : "Desc";
   return (
     <>
       <div>
