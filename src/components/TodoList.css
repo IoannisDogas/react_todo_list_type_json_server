@@ -44,6 +44,21 @@ font-size: 1rem;
 	font-size: 0.8rem;
 }
 
+
+
+.sort-completed-first-button:disabled{
+  background-color: lightgrey;
+  border-color: black;
+  border-radius: 0;
+  transition:none;
+  cursor:default;
+}
+
+.sort-completed-first-button:disabled:hover{
+  border-radius: 0;
+}
+
+
 @media screen and (min-width: 320px) {
 
     .add-todo-container {
