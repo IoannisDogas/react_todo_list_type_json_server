@@ -49,6 +49,7 @@ font-size: 1rem;
 .sort-completed-first-button:disabled{
   background-color: lightgrey;
   border-color: black;
+  color: black;
   border-radius: 0;
   transition:none;
   cursor:default;
