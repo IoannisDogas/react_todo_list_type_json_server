@@ -2,6 +2,17 @@
     box-sizing: border-box;
 }
 
+.check-mark{
+	color: green;
+	margin:0 0 0 5px;
+	font-weight: bolder;
+}
+
+.todo-completed{
+	color: green;
+	font-weight: bolder;
+}
+
 .add-todo-container button{
  color: white;
 	background-color: navy;

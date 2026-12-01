@@ -169,9 +169,7 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
             return (
               <li className="todo"                
                 key={todo.id}>
-                <p className="todo-text" style={{
-                  textDecoration: todo.completed ? "line-through" : "none",
-                }}>{todo.text}{" "}</p>
+                <p className={`todo-text ${todo.completed?'todo-completed':''}`}>{todo.text} {todo.completed?<span className='check-mark'>&#10003;</span>:''}</p>
                 <div className="todo-buttons-container">
                 <button className="edit-todo" onClick={() => handleEdit(todo.id, todo.text)}>
                   Edit
