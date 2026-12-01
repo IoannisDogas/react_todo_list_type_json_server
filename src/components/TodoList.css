@@ -36,6 +36,14 @@ button:hover{
     cursor:pointer;
 }
 
+.add-todo-container button, .todo-text{
+font-size: 1rem;
+}
+
+.todo-buttons-container button{
+	font-size: 0.8rem;
+}
+
 @media screen and (min-width: 320px) {
 
     .add-todo-container {
@@ -107,9 +115,35 @@ button:hover{
 
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 700px) {
 
+.add-todo-container {
+	width: 70%;
+}
 
+.add-update-todo, .sort-by-text-button {
+	flex: 0 1 20%;
+}
+
+.sort-completed-first-button {
+	flex: 0 1 35%;
+}
+
+.sort-by-text-button {
+	margin: 0 20px;
+}
+
+.todo-buttons-container {
+	justify-content: flex-end;
+}
+
+.edit-todo, .delete-todo, .completed-todo {
+	flex: 0 1 20%;
+}
+
+.delete-todo {
+	margin: 0 20px;
+}
 
 }
 
@@ -124,7 +158,7 @@ button:hover{
 .todo-input {	
 	flex: 0 1 60%;
 	margin:0 20px 0 0;
-	padding: 10px 5px;
+	padding: 5px;
 }
 
 .add-update-todo, .sort-by-text-button {
@@ -132,11 +166,12 @@ button:hover{
 	flex: 0 1 10%;
 	align-self: auto;
 }
-    .sort-completed-first-button  {
-		order: 0;
-		flex: 0 1 30%;
-		align-self: auto;
-		}
+
+.sort-completed-first-button {
+	order: 0;
+	flex: 0 1 20%;
+	align-self: auto;
+}
 
  .sort-by-text-button {
 	margin: 0 20px;
