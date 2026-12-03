@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { TodoType, SortMode} from '../typeDefintions/Todos';
 import './TodoList.css';
+import ConfirmModal from './reusableComponents/ConfirmModal';
 
 const TodoList = () => {
 
@@ -10,7 +11,33 @@ const TodoList = () => {
   const [editingId, setEditingId] = useState<number|null>(null);
   const [sortText, setSortText] = useState<SortMode>(SortMode.BY_ENTRY);
   const [sortCompletedFirst, setSortCompletedFirst] = useState<boolean>(false);
+  const [todoToDelete, setTodoToDelete] = useState<number | null>(null);
 
+
+  const handleDeleteRequest = (id: number) => {
+  setTodoToDelete(id);
+};
+
+const handleConfirmDelete = async () => {
+  if (todoToDelete === null) return;
+
+  try {
+    await axios.delete(`http://localhost:3001/todos/${todoToDelete}`);
+
+    setTodos((previousTodos) =>
+      previousTodos.filter((todo) => todo.id !== todoToDelete)
+    );
+
+    setTodoToDelete(null);
+
+  } catch (error) {
+    console.error(`handleDelete error: ${error}`);
+  }
+};
+
+const handleCancelDelete = () => {
+  setTodoToDelete(null);
+};
 
 
   const handleInputChange = (event:React.ChangeEvent<HTMLInputElement>) => {
@@ -174,7 +201,7 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
                 <button className="edit-todo" onClick={() => handleEdit(todo.id, todo.text)}>
                   Edit
                 </button>
-                <button className="delete-todo" onClick={() => handleDelete(todo.id)}>Delete</button>
+                <button className="delete-todo" onClick={() => handleDeleteRequest(todo.id)}> Delete </button>
                 <button className="completed-todo" onClick={() => handleComplete(todo.id)}>
                   {todo.completed ? "Restart" : "Completed"}
                 </button>
@@ -183,6 +210,16 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
             );
           })}
       </ul>
+      {todoToDelete !== null && (
+  <ConfirmModal
+    title="Confirm deletion"
+    message="Are you sure you want to delete this todo?"
+    confirmText="Delete"
+    cancelText="Cancel"
+    onConfirm={handleConfirmDelete}
+    onCancel={handleCancelDelete}
+  />
+)}
     </>
   );
 };
