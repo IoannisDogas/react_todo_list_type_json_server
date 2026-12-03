@@ -1,4 +1,5 @@
 import './ConfirmModal.css';
+import { useEffect } from 'react';
 
 interface ConfirmModalProps {
   title: string;
@@ -17,6 +18,20 @@ const ConfirmModal = ({
   onConfirm,
   onCancel,
 }: ConfirmModalProps) => {
+
+    useEffect(() => {
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === "Escape") {
+      onCancel();
+    }
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+  };
+}, [onCancel]);
 
   return (
     <div className="modal-overlay">
