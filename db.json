@@ -1,12 +1,12 @@
 {
   "todos": [
     {
-      "text": "wash car",
+      "text": "Wash car",
       "completed": false,
       "id": 1
     },
     {
-      "text": "service bike",
+      "text": "Service bike",
       "completed": false,
       "id": 2
     },
