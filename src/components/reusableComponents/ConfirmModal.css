@@ -18,30 +18,35 @@
 }
 
 .confirm-modal h2 {
-  margin-top: 0;
+	margin-top: 0;
+  text-align: left;
 }
 
 .modal-buttons {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
+	display: flex;
+	justify-content: space-between;
+	margin-top: 25px;
+}
+
+#modal-message {
+	font-size: 1rem;
 }
 
 .modal-buttons button {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-radius 0.4s;
+	padding: 10px 20px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: border-radius 0.4s;
+	font-size: 1rem;
 }
 
 .modal-cancel {
   background-color: #ddd;
-  margin-right:10px;
 }
 
 .modal-confirm {
-  background-color: #dc3545;
+  background-color: #e20000;
   color: white;
 }
 
