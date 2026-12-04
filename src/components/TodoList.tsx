@@ -81,6 +81,11 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
     setEditingId(id);
   };
 
+    const handleCancelEdit = () => {
+    setInputvalue('');
+    setEditingId(null);
+  };
+
   const handleUpdate = async (id:number) => {
     if (inputValue.trim() !== "") {
       try {
@@ -194,12 +199,12 @@ const disableSortByCompletionButton=todos.some((todo)=>todo.completed);
         {todos.length > 0 &&
           completedFirst.map((todo) => {
             return (
-              <li className="todo"                
+              <li className="todo"    
                 key={todo.id}>
                 <p className={`todo-text ${todo.completed?'todo-completed':''}`}>{todo.text} {todo.completed?<span className='check-mark'>&#10003;</span>:''}</p>
                 <div className="todo-buttons-container">
-                <button className="edit-todo" onClick={() => handleEdit(todo.id, todo.text)}>
-                  Edit
+                <button className="edit-todo" onClick={editingId===null?() => handleEdit(todo.id, todo.text) : handleCancelEdit}>
+                 {editingId===todo.id?'Cancel':'Edit' }
                 </button>
                 <button className="delete-todo" onClick={() => handleDeleteRequest(todo.id)}> Delete </button>
                 <button className="completed-todo" onClick={() => handleComplete(todo.id)}>
