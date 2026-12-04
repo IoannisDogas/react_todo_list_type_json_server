@@ -24,7 +24,6 @@
 .modal-buttons {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
   margin-top: 25px;
 }
 
@@ -33,10 +32,12 @@
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  transition: border-radius 0.4s;
 }
 
 .modal-cancel {
   background-color: #ddd;
+  margin-right:10px;
 }
 
 .modal-confirm {
@@ -44,6 +45,6 @@
   color: white;
 }
 
-.modal-confirm:hover {
-  background-color: #bb2d3b;
+.modal-confirm:hover,.modal-cancel:hover {
+  border-radius: 20px;
 }
