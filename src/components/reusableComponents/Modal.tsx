@@ -56,11 +56,7 @@ const Modal = ({
   return (
     <div className="modal-overlay">
       <div
-        className="modal-container"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-      >
+        className="modal-container">
         <h2 id="modal-title">{title}</h2>
 
         <div className="modal-content">
