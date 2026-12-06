@@ -40,15 +40,17 @@ const Modal = ({
 
     setIsSubmitting(true);
 
-    try {
-      const success = await onConfirm();
+   try {
+  const success = await onConfirm();
 
-      if (success) {
-        onCancel();
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
+  if (success) {
+    onCancel();
+  }
+} catch (error) {
+  console.error("Action failed:", error);
+} finally {
+  setIsSubmitting(false);
+}
   };
 
   return (
