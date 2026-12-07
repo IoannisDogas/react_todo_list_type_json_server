@@ -1,4 +1,4 @@
-# Database persistent Todo List CSR
+# Todo List App
 
 A todo list that utilises , React.js, Typescript, Json server.
 
@@ -7,7 +7,7 @@ Then open a second terminal and initiate "npm run dev" to launch the app.
 
 You can see the data on the db.json file.
 
-## Todo List App – Basic Functionality
+## Functionality
 
 - View todos: Displays all the todos saved in the app.
 - Add todos: Allows users to add new todos to the list.
