@@ -192,8 +192,8 @@ const TodoList = () => {
     sortText === SortMode.BY_ENTRY
       ? "Sorted by entry"
       : sortText === SortMode.TEXT_ASC
-        ? "Ascending"
-        : "Descending";
+        ? "A to Z"
+        : "Z to A";
 
   return (
     <>
