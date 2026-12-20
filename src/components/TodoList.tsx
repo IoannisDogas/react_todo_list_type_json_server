@@ -1,20 +1,15 @@
 
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import { TodoType, SortMode } from '../typeDefintions/Todos';
-import './TodoList.css';
+import { TodoType, SortMode,TodoListProps } from '../typeDefintions/Todos';
 import Modal from './reusableComponents/Modal';
 
 type ModalMode = "delete" | "edit" | null;
 
-const TodoList = () => {
+const TodoList = ({todos,setTodos,sortText, sortCompletedFirst}:TodoListProps) => {
 
-  const [inputValue, setInputvalue] = useState<string>("");
   const [editInputValue, setEditInputValue] = useState<string>("");
-  const [todos, setTodos] = useState<TodoType[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
-  const [sortText, setSortText] = useState<SortMode>(SortMode.BY_ENTRY);
-  const [sortCompletedFirst, setSortCompletedFirst] = useState<boolean>(false);
   const [todoToDelete, setTodoToDelete] = useState<number | null>(null);
   const [modalMode, setModalMode] = useState<ModalMode>(null);
 
@@ -88,15 +83,15 @@ const TodoList = () => {
     setEditInputValue("");
   };
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputvalue(event.target.value);
-  };
 
   const handleEditInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setEditInputValue(event.target.value);
   };
 
-  const fetchTodos = async () => {
+
+
+  useEffect(() => {
+     const fetchTodos = async () => {
     try {
       const response = await axios.get<TodoType[]>(`http://localhost:3001/todos`);
       setTodos(response.data);
@@ -105,28 +100,9 @@ const TodoList = () => {
     }
   };
 
-  useEffect(() => {
-    fetchTodos();
-  }, []);
+  fetchTodos();
+  }, [setTodos]);
 
-  const disableSortByCompletionButton = todos.some((todo) => todo.completed);
-
-  const handleAddTodo = async () => {
-    if (inputValue.trim() !== "") {
-      try {
-        const response = await axios.post<TodoType>(`http://localhost:3001/todos`, {
-          text: inputValue.trim(),
-          completed: false,
-        });
-
-        setTodos((previousTodos) => [...previousTodos, response.data]);
-        setInputvalue("");
-
-      } catch (error) {
-        console.error(`handleAddTodo Error catched: ${error}`);
-      }
-    }
-  };
 
   const handleComplete = async (id: number) => {
     const todo = todos.find((todo) => todo.id === id);
@@ -153,17 +129,7 @@ const TodoList = () => {
     }
   };
 
-  const handleSortByText = () => {
-    if (sortText === SortMode.BY_ENTRY) {
-      setSortText(SortMode.TEXT_ASC);
-    } else if (sortText === SortMode.TEXT_ASC) {
-      setSortText(SortMode.TEXT_DESC);
-    } else if (sortText === SortMode.TEXT_DESC) {
-      setSortText(SortMode.BY_ENTRY);
-    }
-  };
-
-  const sortTodosByText = [...todos].sort((a, b) => {
+   const sortTodosByText = [...todos].sort((a, b) => {
     const todoA = a.text.toLowerCase();
     const todoB = b.text.toLowerCase();
 
@@ -176,9 +142,6 @@ const TodoList = () => {
     return 0;
   });
 
-  const handleSortCompletedFirst = () => {
-    setSortCompletedFirst(!sortCompletedFirst);
-  };
 
   const completedFirst = [...sortTodosByText].sort((a, b) => {
     if (sortCompletedFirst) {
@@ -188,52 +151,9 @@ const TodoList = () => {
     }
   });
 
-  const sortButtonText =
-    sortText === SortMode.BY_ENTRY
-      ? "Sorted by entry"
-      : sortText === SortMode.TEXT_ASC
-        ? "A to Z"
-        : "Z to A";
 
   return (
     <>
-      <div>
-        <h2>Todo List</h2>
-
-        <div className="add-todo-container">
-          <input
-            className="todo-input"
-            type="text"
-            onChange={handleInputChange}
-            value={inputValue}
-          />
-
-          <button
-            className="add-update-todo"
-            onClick={handleAddTodo}
-          >
-            Add
-          </button>
-
-          <button
-            className="sort-by-text-button"
-            onClick={handleSortByText}
-          >
-            {sortButtonText}
-          </button>
-
-          <button
-            className="sort-completed-first-button"
-            onClick={handleSortCompletedFirst}
-            disabled={!disableSortByCompletionButton}
-          >
-            {sortCompletedFirst
-              ? "Sort by completion ON"
-              : "Sort by completion OFF"}
-          </button>
-        </div>
-      </div>
-
       <ul className="todo-list">
         {todos.length > 0 &&
           completedFirst.map((todo) => {
@@ -291,7 +211,6 @@ const TodoList = () => {
           onCancel={handleCancelModal}
         >
           <input
-            className="modal-input"
             type="text"
             value={editInputValue}
             onChange={handleEditInputChange}

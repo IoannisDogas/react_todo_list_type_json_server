@@ -1,5 +1,5 @@
 
-.modal-overlay {
+.modalOverlay {
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
@@ -9,7 +9,7 @@
   z-index: 1000;
 }
 
-.modal-container {
+.modalContainer {
   background-color: white;
   padding: 25px;
   border-radius: 8px;
@@ -18,23 +18,23 @@
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.modal-input {
+.modalContent input {
 	font-size: 1rem;
 	padding: 5px;
 	width: 100%;
 }
 
-.modal-container h2 {
+.modalContainer h2 {
   margin-top: 0;
 }
 
-.modal-buttons {
+.modalButtons {
   display: flex;
   justify-content: space-between;
   margin-top: 25px;
 }
 
-.modal-buttons button {
+.modalButtons button {
 	padding: 10px 20px;
 	border: none;
 	border-radius: 4px;
@@ -43,26 +43,26 @@
   transition: border-radius 0.4s ease;
 }
 
-.modal-buttons button:hover {
+.modalButtons button:hover {
 	border-radius: 20px;
 }
 
 
-.modal-cancel {
+.modalCancel {
   background-color: #ddd;
 }
 
-.modal-confirm {
+.modalConfirm {
   background-color: navy;
   color: white;
 }
 
-.modal-delete {
+.modalDelete {
   background-color: darkred;
   color: white;
 }
 
-.modal-buttons button:disabled {
+.modalButtons button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }

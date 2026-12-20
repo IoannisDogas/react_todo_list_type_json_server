@@ -1,6 +1,6 @@
 
 import { useEffect, useState, type ReactNode } from "react";
-import "./Modal.css";
+import style from "./Modal.module.css";
 
 interface ModalProps {
   title: string;
@@ -54,18 +54,17 @@ const Modal = ({
   };
 
   return (
-    <div className="modal-overlay">
+    <div className={style.modalOverlay}>
       <div
-        className="modal-container">
-        <h2 id="modal-title">{title}</h2>
+        className={style.modalContainer}>
+        <h2 id={style.modalTitle}>{title}</h2>
 
-        <div className="modal-content">
+        <div className={style.modalContent}>
           {children}
         </div>
 
-        <div className="modal-buttons">
-          <button
-            className="modal-cancel"
+        <div className={style.modalButtons}>
+          <button className={style.modalCancel}
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
@@ -74,7 +73,7 @@ const Modal = ({
           </button>
 
           <button
-            className={confirmText==='Delete'?'modal-delete':'modal-confirm'}
+            className={confirmText==='Delete'?style.modalDelete:style.modalConfirm}
             type="button"
             onClick={handleConfirm}
             disabled={isSubmitting}
